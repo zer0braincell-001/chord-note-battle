@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano Chord Game — Mic Proof-of-Life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Piano Chord Game</h1>
+    <p class="phase-label">Phase 0 — Mic proof-of-life</p>
+
+    <div class="controls">
+      <button id="start-btn">Start microphone</button>
+      <button id="calibrate-btn" disabled>Calibrate</button>
+      <button id="reset-cal-btn">Reset calibration</button>
+    </div>
+    <p id="status">Mic off. Click the button and allow microphone access.<span id="clip-count"></span></p>
+    <p id="cal-status"></p>
+
+    <section id="meters" hidden>
+      <div class="meter-row">
+        <label for="level-fill">Input level</label>
+        <div class="level-track">
+          <div id="level-fill"></div>
+        </div>
+        <span id="level-db">-∞ dB</span>
+      </div>
+      <div id="level-zone"></div>
+      <canvas id="waveform" width="800" height="160"></canvas>
+      <div class="chroma-panels">
+        <div class="chroma-panel">
+          <h2 class="section-label">Live chromagram</h2>
+          <div id="chroma"></div>
+        </div>
+        <div class="chroma-panel">
+          <h2 class="section-label">
+            <span id="onset-flash"></span>
+            Last onset chroma — onsets: <span id="onset-count">0</span>
+          </h2>
+          <div class="chord-result">
+            <div>
+              <span id="chord-name">—</span>
+              <span id="chord-confidence"></span>
+            </div>
+            <ol id="chord-ranked"></ol>
+          </div>
+          <div id="onset-chroma"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" data-flow="setup">
+      <h2 class="section-label">Chord Combat (MIDI)</h2>
+      <div id="setup-panel">
+        <div class="game-controls">
+          <button id="midi-connect">Connect MIDI</button>
+          <select id="midi-device" hidden></select>
+          <button id="game-start">Start beat</button>
+          <button id="timing-cal">Calibrate timing</button>
+          <span id="midi-status">MIDI: not connected</span>
+        </div>
+        <div class="game-controls">
+          <label for="fine-tune">Fine-tune</label>
+          <input type="range" id="fine-tune" min="-100" max="100" step="5" value="0" />
+          <span id="timing-cal-label"></span>
+        </div>
+        <p id="game-hint">Connect the piano via USB MIDI, start the beat, then calibrate timing. (Mic panels above are the legacy audio demo — not used by the game.)</p>
+        <p id="midi-notes"></p>
+        <div class="game-controls">
+          <button id="setup-done" disabled>Ready →</button>
+        </div>
+      </div>
+      <div id="beat-row">
+        <div id="beat-lamp"></div>
+        <span id="beat-count"></span>
+      </div>
+      <div id="bar-chord-row">
+        <span id="bar-chord" class="unarmed">—</span>
+      </div>
+      <div id="arena" data-phase="calm">
+        <div id="ring"></div>
+        <div id="player-center"></div>
+        <div id="projectile" hidden></div>
+        <div id="player-hp" title="Player HP"></div>
+        <div id="hud-stats">
+          <span id="game-score"></span>
+          <span id="note-acc" title="Melody accuracy while armed"></span>
+        </div>
+        <div id="start-overlay">
+          <button id="play-btn">START</button>
+        </div>
+        <div id="gameover-overlay" hidden>
+          <p class="gameover-title">GAME OVER</p>
+          <p id="gameover-score"></p>
+          <div class="gameover-actions">
+            <button id="restart-btn" class="primary">Restart</button>
+            <button id="gameover-settings" class="ghost">Settings</button>
+          </div>
+        </div>
+      </div>
+      <div class="flash-row">
+        <span id="result-flash" class="flash"></span>
+        <span class="toolbar-spacer"></span>
+        <button id="settings-btn" class="ghost small">settings</button>
+        <button id="fullscreen-btn" class="ghost small">fullscreen</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

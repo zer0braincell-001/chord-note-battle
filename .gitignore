@@ -1,0 +1,17 @@
+# Dependencies (none at runtime — guard against accidental installs)
+node_modules/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / tooling (personal, not team config)
+.vscode/
+.idea/
+
+# Claude Code personal settings (local-only by convention)
+.claude/settings.local.json
+
+# Throwaway debug tools
+midi-probe.html

@@ -1,0 +1,848 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0B0E13;
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+main {
+  width: min(860px, 92vw);
+  padding: 2rem 0;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+}
+
+.phase-label {
+  color: #9ca3af;
+  margin-top: 0;
+}
+
+/* (UI-3 mic-hide block moved to the END of this file — the .controls
+   display:flex rule below used to win the cascade and un-hide it.) */
+
+#start-btn {
+  font-size: 1rem;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  background: #34d399;
+  color: #052e22;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#start-btn:disabled {
+  background: #374151;
+  color: #9ca3af;
+  cursor: default;
+}
+
+#status {
+  color: #9ca3af;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#calibrate-btn,
+#reset-cal-btn {
+  font-size: 1rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+#calibrate-btn:disabled {
+  color: #6b7280;
+  cursor: default;
+}
+
+#cal-status {
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.level-track {
+  flex: 1;
+  height: 18px;
+  background: #1f2937;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#level-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #34d399, #fbbf24, #ef4444);
+  transition: width 60ms linear;
+}
+
+#level-db {
+  min-width: 5.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #9ca3af;
+}
+
+#level-zone {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+#level-zone.zone-low,
+#level-zone.zone-high {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+#level-zone.zone-good {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+#clip-count {
+  color: #f87171;
+}
+
+#waveform {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  background: #111827;
+}
+
+.section-label {
+  font-size: 1rem;
+  color: #9ca3af;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.chroma-panels {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chroma-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+#onset-flash {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #374151;
+  margin-right: 0.4rem;
+  transition: background 120ms linear;
+}
+
+#onset-flash.lit {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.chord-result {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+#chord-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+#chord-name.uncertain {
+  color: #9ca3af;
+}
+
+#chord-confidence {
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+#chord-ranked {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#chroma {
+  display: flex;
+  gap: 6px;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #111827;
+}
+
+.chroma-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chroma-track {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background: #1f2937;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chroma-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: #60a5fa;
+}
+
+.chroma-col span {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* --- Chord Combat G1 greybox --- */
+
+#game {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1f2937;
+}
+
+.game-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.game-controls label {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+#fine-tune {
+  width: 180px;
+  accent-color: #34d399;
+}
+
+#timing-cal-label {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (setup buttons now share the #game button style below) */
+
+#midi-device {
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+}
+
+#midi-status,
+#game-hint {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+#midi-notes {
+  color: #60a5fa;
+  font-size: 0.95rem;
+  min-height: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#beat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+#beat-lamp {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1f2937;
+  transition: background 60ms linear, box-shadow 60ms linear;
+}
+
+#beat-lamp.pulse {
+  background: #34d399;
+  box-shadow: 0 0 14px #34d399;
+}
+
+#beat-lamp.pulse.accent {
+  background: #fbbf24;
+  box-shadow: 0 0 16px #fbbf24;
+}
+
+#beat-count {
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- UI-2 flow states: SETUP -> READY -> PLAYING (visibility only) --- */
+#game[data-flow="ready"] #setup-panel,
+#game[data-flow="playing"] #setup-panel {
+  display: none;
+}
+
+#game[data-flow="setup"] #start-overlay,
+#game[data-flow="playing"] #start-overlay {
+  display: none;
+}
+
+#game[data-flow="setup"] #settings-btn {
+  display: none; /* already there */
+}
+
+/* Ghosted arena behind the Start overlay / during setup. */
+#game[data-flow="setup"] #arena > :not(#start-overlay):not(#gameover-overlay),
+#game[data-flow="ready"] #arena > :not(#start-overlay):not(#gameover-overlay) {
+  opacity: 0.3;
+}
+
+#start-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+}
+
+/* --- UI-2 buttons: flat, amber outline, radius 3px, invert on hover. --- */
+#game button {
+  font-size: 0.95rem;
+  font-family: inherit;
+  padding: 0.45rem 1.1rem;
+  background: transparent;
+  color: #FFB23E;
+  border: 1.5px solid #FFB23E;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 80ms linear, color 80ms linear, transform 80ms linear;
+}
+
+#game button:hover:not(:disabled) {
+  background: #FFB23E;
+  color: #241300;
+}
+
+#game button:focus-visible {
+  outline: 2px solid #F5F1E8;
+  outline-offset: 2px;
+}
+
+#game button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+#game button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#game button.primary,
+#play-btn {
+  background: #FFB23E;
+  color: #241300;
+  font-weight: 600;
+}
+
+#game button.ghost {
+  border-color: rgba(255, 178, 62, 0.55);
+  color: rgba(255, 178, 62, 0.8);
+}
+
+#game button.small {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+}
+
+#play-btn {
+  font-size: 1.5rem;
+  padding: 0.85rem 2.6rem;
+  letter-spacing: 3px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+/* Per-block arm indicator: TOP-CENTER but OUTSIDE the arena (UI-3 — a
+   dead zone enemies never cross, so it can't occlude anything). Stable,
+   dim while unarmed, amber when armed. */
+#bar-chord-row {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0 0.4rem;
+}
+
+#bar-chord {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: "Segoe UI", Arial, sans-serif;
+  padding: 0.05rem 0.9rem;
+  border-radius: 10px;
+  transition: background 100ms linear, color 100ms linear,
+    box-shadow 100ms linear;
+}
+
+/* The indicator is meaningless outside PLAYING (combat is reset) — hide
+   it entirely instead of ghosting (UI-3b: it read as an empty grey box). */
+#game[data-flow="setup"] #bar-chord-row,
+#game[data-flow="ready"] #bar-chord-row {
+  display: none;
+}
+
+#bar-chord.unarmed {
+  color: #6b7280;
+  background: #1a222c;
+}
+
+#bar-chord.armed {
+  color: #241300;
+  background: #FFB23E; /* system accent — deliberately NOT a pitch color */
+  box-shadow: 0 0 18px rgba(255, 178, 62, 0.45);
+}
+
+/* Minimal "gate" feedback: a played note while unarmed dim-pulses its
+   enemy so the player learns kills are locked until the bar is armed. */
+.enemy.locked-flash {
+  opacity: 0.35;
+}
+
+/* HUD hierarchy (UI-2): HP fixed corner; score/acc smallest, peripheral,
+   desaturated, mono/tabular. Both live INSIDE the arena. */
+#player-hp {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 5;
+  color: #FF4D4D;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+}
+
+#player-hp .pip {
+  display: inline-block;
+}
+
+#player-hp .pip-empty {
+  color: #4a3538;
+}
+
+#hud-stats {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 5;
+  display: flex;
+  gap: 1rem;
+}
+
+#game-score,
+#note-acc,
+#beat-count {
+  font-family: Consolas, "Cascadia Mono", "SF Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+
+#game-score {
+  color: #7e8894;
+}
+
+#note-acc {
+  color: #5c6672;
+}
+
+/* UI-1 palette: bg #0B0E13, ring #3A4D5C (pulse = BRIGHTER, never a pitch
+   color), player core #F5F1E8, system accent #FFB23E, HP-loss #FF4D4D.
+   Only ENEMIES get full chroma — everything else stays desaturated. */
+#arena {
+  position: relative;
+  height: 480px;
+  background: #0B0E13;
+  border: 1px solid #1a222c;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 900ms linear;
+}
+
+/* Director phase — NO text label: encoded as subtle bg intensity + ring
+   temperature (calm cool -> peak warm). */
+#arena[data-phase="build"] {
+  background: #0e1118;
+}
+
+#arena[data-phase="peak"] {
+  background: #14121a;
+}
+
+#arena[data-phase="build"] #ring {
+  border-color: #4b5563;
+}
+
+#arena[data-phase="peak"] #ring {
+  border-color: #6b5d4a; /* warmer at peak */
+}
+
+#gameover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: rgba(11, 14, 19, 0.72); /* scrim — arena stays ghosted behind */
+  z-index: 10;
+}
+
+.gameover-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+#gameover-overlay[hidden] {
+  display: none;
+}
+
+.gameover-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FF4D4D;
+  letter-spacing: 4px;
+}
+
+#gameover-score {
+  margin: 0;
+  color: #e5e7eb;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Juice (UI-2, exactly three moments) — guarded by reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arm-snap {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  #bar-chord.arm-snap {
+    animation: arm-snap 180ms ease-out;
+  }
+
+  @keyframes kill-pop {
+    0% { opacity: 1; }
+    40% { transform: translate(-50%, -50%) scale(1.35); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+  }
+
+  .enemy.pop {
+    animation: kill-pop 190ms ease-out forwards;
+  }
+
+  @keyframes hp-edge-flash {
+    0% { box-shadow: inset 0 0 60px rgba(255, 77, 77, 0.55); }
+    100% { box-shadow: inset 0 0 0 rgba(255, 77, 77, 0); }
+  }
+
+  #arena.hp-flash {
+    animation: hp-edge-flash 320ms ease-out;
+  }
+
+  @keyframes pip-lost {
+    0% { transform: scale(1.6); color: #FF4D4D; }
+    100% { transform: scale(1); }
+  }
+
+  #player-hp .pip-lost {
+    animation: pip-lost 350ms ease-out;
+  }
+}
+
+/* Reduced motion: pop still needs to hide the sprite (state, not flair). */
+.enemy.pop {
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+#player-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #F5F1E8;
+  box-shadow: 0 0 10px rgba(245, 241, 232, 0.35);
+}
+
+#ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px dashed #3A4D5C;
+  border-radius: 50%;
+  transition: border-color 60ms linear, box-shadow 60ms linear;
+}
+
+#ring.ring-pulse {
+  border-color: #7fa3bc; /* brighter on the pulse — never a pitch color */
+  box-shadow: 0 0 18px rgba(127, 163, 188, 0.35);
+}
+
+/* Enemy sprites (UI-1, notation convention): label letter above a
+   note-head. Tap = FILLED head + stem, hold = HOLLOW head + progress ring.
+   Pitch color comes from the --pc var set per enemy in JS. */
+.enemy {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 250ms;
+  z-index: 6; /* enemies are NEVER occluded by in-arena HUD (z 5) */
+}
+
+.note-head {
+  position: relative;
+  width: 26px;
+  height: 20px;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  background: var(--pc);
+}
+
+.stem {
+  position: absolute;
+  right: -2px;
+  bottom: 9px;
+  width: 3px;
+  height: 30px;
+  background: var(--pc);
+  transform: rotate(18deg); /* undo the head tilt -> vertical stem */
+  transform-origin: bottom;
+  border-radius: 2px;
+}
+
+/* Hold: hollow head (outline only) — the inside stays background. */
+.enemy.kind-hold .note-head {
+  background: transparent;
+  border: 3px solid var(--pc);
+}
+
+.hold-ring {
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  transform: rotate(18deg); /* keep the conic fill upright */
+  background: conic-gradient(rgba(255, 255, 255, 0.12) 0deg, rgba(255, 255, 255, 0.12) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  pointer-events: none;
+}
+
+.enemy.urgent .note-head {
+  box-shadow: 0 0 12px #FF4D4D;
+}
+
+.enemy.hit-on {
+  filter: brightness(1.6) !important;
+}
+
+.enemy.dead {
+  opacity: 0;
+}
+
+.enemy.breach {
+  opacity: 0;
+  filter: brightness(0.6) !important;
+}
+
+/* Pitch letter: bold grotesque with a dark HALO so it reads against
+   anything (paint-order stroke keeps the fill crisp). Never rotated. */
+.enemy-label {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f9fafb;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #0B0E13;
+}
+
+#projectile {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  transition-property: left, top;
+  transition-timing-function: linear;
+}
+
+.flash-row {
+  display: flex;
+  gap: 1.5rem;
+  min-height: 1.6rem;
+  margin-top: 0.5rem;
+}
+
+.flash {
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.flash.good {
+  opacity: 1;
+  color: #34d399;
+}
+
+.flash.meh {
+  opacity: 1;
+  color: #9ca3af;
+}
+
+.flash.bad {
+  opacity: 1;
+  color: #FF4D4D; /* HP-loss red */
+}
+
+/* =====================================================================
+   UI-3b — page chrome collapse per flow state + mic legacy hide.
+   AT THE END OF THE FILE on purpose: these must win the cascade.
+   ===================================================================== */
+
+/* Legacy mic demo chrome: hidden permanently. DSP modules and main.js
+   wiring untouched — display only. */
+.phase-label,
+.controls,
+#status,
+#cal-status,
+#meters {
+  display: none !important;
+}
+
+/* Chrome that only belongs to the SETUP screen: page title, section
+   label, the game section's separator, and the beat lamp/readout
+   (calibration aid). READY/PLAYING = arena + HUD only. */
+body[data-flow="ready"] h1,
+body[data-flow="playing"] h1,
+body[data-flow="ready"] #game .section-label,
+body[data-flow="playing"] #game .section-label,
+body[data-flow="ready"] #beat-row,
+body[data-flow="playing"] #beat-row {
+  display: none;
+}
+
+body[data-flow="ready"] #game,
+body[data-flow="playing"] #game {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0.25rem;
+}
+
+body[data-flow="ready"] main,
+body[data-flow="playing"] main {
+  padding-top: 0.75rem;
+}
+
+/* =====================================================================
+   UI-3c — PLAYING takes over the viewport: arena square + dead-centered.
+   Pure CSS layout. Game coordinates are safe by construction: enemy
+   positions are computed each frame from the arena's live clientWidth/
+   Height center, and PX_PER_BEAT / ring radius are untouched.
+   ===================================================================== */
+
+body[data-flow="playing"] {
+  overflow: hidden; /* the game owns the whole viewport */
+}
+
+body[data-flow="playing"] main {
+  width: 100vw;
+  max-width: 100vw;
+  padding: 0;
+}
+
+/* Grid: [chord indicator | arena (fills) | toolbar]. The middle row gets
+   all free height; the square arena centers inside it, so the player
+   core sits at (almost exactly) the viewport center. */
+body[data-flow="playing"] #game {
+  height: 100vh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+}
+
+body[data-flow="playing"] #bar-chord-row {
+  margin: 0.4rem 0 0;
+}
+
+/* Square, viewport-fitted, centered — no floating-box margins. The size
+   formula guarantees a square in BOTH orientations (min of width budget
+   and height budget after the chord row + toolbar). */
+body[data-flow="playing"] #arena {
+  width: min(96vw, calc(100vh - 6.5rem));
+  height: min(96vw, calc(100vh - 6.5rem));
+  border: none;
+  border-radius: 0;
+}
+
+body[data-flow="playing"] .flash-row {
+  width: min(860px, 94vw);
+  padding: 0 0.5rem 0.4rem;
+}
